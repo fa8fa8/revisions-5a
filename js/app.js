@@ -98,7 +98,7 @@ function buildExpedition(size){
 /* ---------- quêtes de contrôle ---------- */
 const QUEST_GOAL=80; // % de questions réussies 2 fois d'affilée
 function activeQuests(){const t=today();return QUESTS.map(qu=>Object.assign({},qu,{days:dayOf(qu.date)-t})).filter(qu=>qu.days>=0).sort((a,b)=>a.days-b.days)}
-function questQs(qu){const P=qu.pages;return qu.chapitres.flatMap(k=>{const[c,h]=k.split("/"),co=course(c),ch=co&&co.chapitres.find(x=>x.id===h);return ch?ch.q:[]}).filter(q=>!P||(q.p>=P[0]&&q.p<=P[1]))}
+function questQs(qu){const P=qu.pages;return qu.chapitres.flatMap(k=>{const[c,h]=k.split("/"),co=course(c),ch=co&&co.chapitres.find(x=>x.id===h);return ch?ch.q:[]}).filter(q=>(!P||(q.p>=P[0]&&q.p<=P[1]))&&!(qu.theorie&&(q.ex||q.gen)))}
 function pastQuests(){const t=today();return QUESTS.map(qu=>Object.assign({},qu,{days:dayOf(qu.date)-t})).filter(qu=>qu.days<0).sort((a,b)=>b.days-a.days)}
 function questMastery(qu){const qs=questQs(qu);return qs.length?Math.round(qs.filter(q=>(S.streak[q.id]||0)>=2).length/qs.length*100):0}
 function questSeen(qu){const qs=questQs(qu);return[qs.filter(q=>S.streak[q.id]!==undefined).length,qs.length]}

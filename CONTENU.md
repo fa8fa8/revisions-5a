@@ -84,6 +84,7 @@ Pour un contrôle annoncé, ajouter une entrée dans `data/quetes.json` :
 ```
 
 - `pages` (facultatif) : `[8, 14]` ne garde que les questions dont le champ `p` (page du cours) est dans cet intervalle.
+- `theorie: true` (facultatif) : exclut les questions d'exercice (marquées `"ex": true`, et les questions générées).
 - `chapitres` : liste de `cours/chapitre`. Un contrôle peut couvrir plusieurs chapitres, même de cours différents.
 - La quête apparaît sur l'accueil jusqu'au jour du contrôle inclus, puis passe dans « 🗂️ Contrôles passés » (repliable, toujours utilisable).
 - Deux boutons : « S'entraîner » (10 questions, les moins maîtrisées d'abord) et « Contrôle blanc » (20 questions, note sur 20).

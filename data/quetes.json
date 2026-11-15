@@ -10,7 +10,7 @@
     },
     {
       "id": "chim-p8-14-2026-11-16",
-      "titre": "Contrôle de chimie : pages 8 à 14",
+      "titre": "Contrôle de chimie : pages 8 à 14 (théorie)",
       "date": "2026-11-16",
       "chapitres": [
         "chim/liaisons",
@@ -19,7 +19,8 @@
       "pages": [
         8,
         14
-      ]
+      ],
+      "theorie": true
     }
   ],
   "sessions": [
