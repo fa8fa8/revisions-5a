@@ -83,8 +83,9 @@ Pour un contrôle annoncé, ajouter une entrée dans `data/quetes.json` :
 }
 ```
 
+- `pages` (facultatif) : `[8, 14]` ne garde que les questions dont le champ `p` (page du cours) est dans cet intervalle.
 - `chapitres` : liste de `cours/chapitre`. Un contrôle peut couvrir plusieurs chapitres, même de cours différents.
-- La quête apparaît sur l'accueil jusqu'au jour du contrôle inclus, puis disparaît.
+- La quête apparaît sur l'accueil jusqu'au jour du contrôle inclus, puis passe dans « 🗂️ Contrôles passés » (repliable, toujours utilisable).
 - Deux boutons : « S'entraîner » (10 questions, les moins maîtrisées d'abord) et « Contrôle blanc » (20 questions, note sur 20).
 - « S'entraîner » propose d'abord les questions jamais vues, puis les ratées : en enchaînant les séries, toute la matière passe.
 - La quête est accomplie (+150 XP) quand toutes les questions ont été vues et que 80 % ont été réussies deux fois d'affilée.

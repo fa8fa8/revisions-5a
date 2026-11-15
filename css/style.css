@@ -103,3 +103,5 @@ h1.fh{font-size:21px;margin-bottom:12px}
 .card.backup{display:block;width:100%;text-align:left;border:1.5px dashed var(--acc)}
 .card.backup span{display:block;margin-top:4px}
 .filein{margin:10px 0 0;color:var(--mut);font-size:13px;width:100%}
+.archive summary{cursor:pointer;font-weight:700;list-style:none}.archive summary::-webkit-details-marker{display:none}.archive summary:after{content:" ▾";color:var(--mut)}.archive[open] summary:after{content:" ▴"}
+.quest.past{margin:12px 0 0;border-color:#ffffff33;background:var(--card2)}

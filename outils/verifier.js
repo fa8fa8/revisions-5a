@@ -21,6 +21,7 @@ for(const c of idx.cours||[]){
   const qs=d.questions||[];if(!qs.length)W(where+" : aucune question");
   const seen=new Set();
   qs.forEach((q,i)=>{total++;const at=where+" #"+(i+1);
+   if(q.p!==undefined&&!Number.isInteger(q.p))E(at+" : « p » (page) doit être un entier");
    if(q.n&&![1,2,3].includes(q.n))E(at+" : n doit valoir 1, 2 ou 3");
    if(q.gen){if(!GEN[q.gen])E(at+" : générateur inconnu « "+q.gen+" »");return}
    if(!q.q)E(at+" : énoncé « q » manquant");

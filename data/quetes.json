@@ -7,6 +7,19 @@
       "chapitres": [
         "bio/inne"
       ]
+    },
+    {
+      "id": "chim-p8-14-2026-11-16",
+      "titre": "Contrôle de chimie : pages 8 à 14",
+      "date": "2026-11-16",
+      "chapitres": [
+        "chim/liaisons",
+        "chim/geometrie"
+      ],
+      "pages": [
+        8,
+        14
+      ]
     }
   ],
   "sessions": [

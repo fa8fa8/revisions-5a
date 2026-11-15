@@ -98,7 +98,8 @@ function buildExpedition(size){
 /* ---------- quêtes de contrôle ---------- */
 const QUEST_GOAL=80; // % de questions réussies 2 fois d'affilée
 function activeQuests(){const t=today();return QUESTS.map(qu=>Object.assign({},qu,{days:dayOf(qu.date)-t})).filter(qu=>qu.days>=0).sort((a,b)=>a.days-b.days)}
-function questQs(qu){return qu.chapitres.flatMap(k=>{const[c,h]=k.split("/"),co=course(c),ch=co&&co.chapitres.find(x=>x.id===h);return ch?ch.q:[]})}
+function questQs(qu){const P=qu.pages;return qu.chapitres.flatMap(k=>{const[c,h]=k.split("/"),co=course(c),ch=co&&co.chapitres.find(x=>x.id===h);return ch?ch.q:[]}).filter(q=>!P||(q.p>=P[0]&&q.p<=P[1]))}
+function pastQuests(){const t=today();return QUESTS.map(qu=>Object.assign({},qu,{days:dayOf(qu.date)-t})).filter(qu=>qu.days<0).sort((a,b)=>b.days-a.days)}
 function questMastery(qu){const qs=questQs(qu);return qs.length?Math.round(qs.filter(q=>(S.streak[q.id]||0)>=2).length/qs.length*100):0}
 function questSeen(qu){const qs=questQs(qu);return[qs.filter(q=>S.streak[q.id]!==undefined).length,qs.length]}
 function questReady(qu){const[v,n]=questSeen(qu);return v===n&&questMastery(qu)>=QUEST_GOAL}
@@ -139,6 +140,12 @@ function levelOpen(cid,chid,k){
 let sess=null,armed=null;
 function go(h){app.innerHTML=h;window.scrollTo(0,0)}
 
+function questCard(qu,past){let h='';const m=questMastery(qu),n=questQs(qu).length,b=S.qbest[qu.id];
+  h+='<div class="card quest'+(past?' past':'')+'"><div class="row"><b>⚔️ Quête : '+esc(qu.titre)+'</b></div><div class="sub small">'+esc(dateLabel(qu.date))+(past?'':' ('+countdown(qu.days)+')')+(qu.pages?' · pages '+qu.pages[0]+' à '+qu.pages[1]:'')+' · '+n+' questions</div>'+
+   '<div class="row small" style="margin-top:8px"><span>Vues : '+questSeen(qu)[0]+'/'+n+' · prêtes : '+m+' %'+(S.qdone[qu.id]?" ✓":"")+'</span>'+(b!==undefined?'<span>Contrôle blanc : '+b+'/20</span>':"")+'</div><div class="xpbar"><i style="width:'+m+'%"></i></div>'+
+   (past?'':'<div class="sub small" style="margin-top:4px">Prête = réussie 2 fois de suite, même le même jour.</div>')+
+   '<div class="tools"><button class="btn" onclick="startQuest(\''+qu.id+'\',false)">S\'entraîner</button><button class="btn sec" onclick="startQuest(\''+qu.id+'\',true)">Contrôle blanc</button></div>'+
+   qu.chapitres.map(k=>{const[cc,hh]=k.split("/"),co=course(cc),cp=co&&co.chapitres.find(x=>x.id===hh);return cp&&cp.fiche?'<button class="train fiche-btn" style="margin-top:8px" onclick="renderFiche(\''+cc+'\',\''+hh+'\',true)">📄 Fiche : '+esc(cp.titre)+'</button>':""}).join("")+'</div>';return h}
 function renderHome(){
  sess=null;armed=null;
  const r=rank(),w=weekInfo(),due=prioDue(),L="LMMJVSD";
@@ -149,12 +156,7 @@ function renderHome(){
  h+='<div class="card week"><div class="row"><b>Cette semaine</b><span class="sub">'+Math.min(w.n,GOAL_WEEK)+' / '+GOAL_WEEK+' jours'+(w.chest?" · coffre ouvert":"")+'</span></div><div class="days">'+
   w.days.map((d,i)=>'<span class="d'+(d.ok?" ok":"")+(d.today?" now":"")+'">'+L[i]+'</span>').join("")+'</div>'+
   (w.chest?"":'<div class="sub small">'+GOAL_WEEK+' jours d\'exploration ('+DAY_MIN+' réponses par jour) -> coffre de 100 XP</div>')+'</div>';
- activeQuests().forEach(qu=>{const m=questMastery(qu),n=questQs(qu).length,b=S.qbest[qu.id];
-  h+='<div class="card quest"><div class="row"><b>⚔️ Quête : '+esc(qu.titre)+'</b></div><div class="sub small">'+esc(dateLabel(qu.date))+' ('+countdown(qu.days)+') · '+n+' questions</div>'+
-   '<div class="row small" style="margin-top:8px"><span>Vues : '+questSeen(qu)[0]+'/'+n+' · prêtes : '+m+' %'+(S.qdone[qu.id]?" ✓":"")+'</span>'+(b!==undefined?'<span>Contrôle blanc : '+b+'/20</span>':"")+'</div><div class="xpbar"><i style="width:'+m+'%"></i></div>'+
-   '<div class="sub small" style="margin-top:4px">Prête = réussie 2 fois de suite, même le même jour.</div>'+
-   '<div class="tools"><button class="btn" onclick="startQuest(\''+qu.id+'\',false)">S\'entraîner</button><button class="btn sec" onclick="startQuest(\''+qu.id+'\',true)">Contrôle blanc</button></div>'+
-   qu.chapitres.map(k=>{const[cc,hh]=k.split("/"),co=course(cc),cp=co&&co.chapitres.find(x=>x.id===hh);return cp&&cp.fiche?'<button class="train fiche-btn" style="margin-top:8px" onclick="renderFiche(\''+cc+'\',\''+hh+'\',true)">📄 Fiche : '+esc(cp.titre)+'</button>':""}).join("")+'</div>'});
+ activeQuests().forEach(qu=>{h+=questCard(qu,false)});
  {const lb=S.lastBackup,ago=lb!=null?today()-lb:null;if(S.xp>=50&&(lb==null||ago>=7))h+='<button class="card backup" onclick="renderSave()">💾 <b>Pense à sauvegarder</b><span class="sub small">'+(lb==null?"Aucune sauvegarde envoyée pour l\'instant":"Dernière sauvegarde il y a "+ago+" jours")+' : envoie-la hors de ton téléphone.</span></button>'}
  {const w=examWin();if(w){const left=sessLeft(w),nd=w.end-today();
   h+='<div class="card quest"><b>📚 '+esc(w.titre)+'</b><div class="sub small">'+esc(dateLabel(w.date))+' ('+countdown(nd)+')</div><div class="small" style="margin-top:8px">'+(left?left+" question"+(left>1?"s":"")+" à revoir, même celles déjà maîtrisées":"Toute la matière est revue ✓")+'</div><button class="btn" onclick="startExpedition(true)">Réviser ('+EXP_LONG+' questions)</button></div>'}}
@@ -162,7 +164,9 @@ function renderHome(){
  h+='<div class="grid">';
  COURS.forEach(c=>{const chs=c.chapitres.filter(ch=>ch.q.length),m=chs.length?Math.round(chs.reduce((s,ch)=>s+mastery(ch),0)/chs.length):0;
   h+='<button class="pcard" style="--c:'+esc(c.couleur)+'" onclick="renderZone(\''+c.id+'\')"><div class="zone">'+esc(c.icone)+'</div><div class="pname">'+esc(c.zone)+'</div><div class="pmeta">'+esc(c.nom)+'<br>'+c.chapitres.length+' chapitre'+(c.chapitres.length>1?"s":"")+' · '+(c.exemple?'exemple':'niveau '+zoneLevel(c)+' · maîtrise '+m+' %')+'</div></button>'});
- h+='</div><div class="tools"><button class="btn sec" onclick="renderCard()">🪪 Ma carte</button><button class="btn sec" onclick="renderExam()">Mode examen</button><button class="btn sec" onclick="renderGuide()">❓ Guide</button><button class="btn sec" onclick="renderSave()">Sauvegarde</button></div>';
+ h+='</div>';
+ {const pq=pastQuests();if(pq.length)h+='<details class="card archive"><summary>🗂️ Contrôles passés ('+pq.length+')</summary>'+pq.map(qu=>questCard(qu,true)).join("")+'</details>'}
+ h+='<div class="tools"><button class="btn sec" onclick="renderCard()">🪪 Ma carte</button><button class="btn sec" onclick="renderExam()">Mode examen</button><button class="btn sec" onclick="renderGuide()">❓ Guide</button><button class="btn sec" onclick="renderSave()">Sauvegarde</button></div>';
  h+='<div class="note">Rien n\'est jamais bloqué : l\'entraînement libre reste ouvert sur tous les chapitres.</div>';
  go(h);
 }
