@@ -98,6 +98,12 @@
           "titre": "IV. La réponse immunitaire innée",
           "fichier": "inne.json",
           "vu": "2026-10-20"
+        },
+        {
+          "id": "adapt",
+          "titre": "V. La réponse immunitaire adaptative",
+          "fichier": "adapt.json",
+          "vu": "2026-11-16"
         }
       ]
     },

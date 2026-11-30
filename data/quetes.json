@@ -21,6 +21,14 @@
         14
       ],
       "theorie": true
+    },
+    {
+      "id": "bio-adapt-2026-12-02",
+      "titre": "Contrôle de bio : la réponse immunitaire adaptative",
+      "date": "2026-12-02",
+      "chapitres": [
+        "bio/adapt"
+      ]
     }
   ],
   "sessions": [
