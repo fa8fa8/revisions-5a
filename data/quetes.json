@@ -29,6 +29,15 @@
       "chapitres": [
         "bio/adapt"
       ]
+    },
+    {
+      "id": "hist-ind-2026-12-04",
+      "titre": "Contrôle d'histoire : la société industrielle et les courants idéologiques",
+      "date": "2026-12-04",
+      "chapitres": [
+        "hist/societe",
+        "hist/ideologies"
+      ]
     }
   ],
   "sessions": [

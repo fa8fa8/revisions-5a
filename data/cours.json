@@ -160,12 +160,16 @@
       "couleur": "#d9b26f",
       "chapitres": [
         {
-          "id": "revol",
-          "titre": "L'ère des révolutions",
-          "fichier": "revol.json"
+          "id": "societe",
+          "titre": "III. La société à l'âge industriel",
+          "fichier": "societe.json"
+        },
+        {
+          "id": "ideologies",
+          "titre": "IV. Les grands courants idéologiques",
+          "fichier": "ideologies.json"
         }
-      ],
-      "exemple": true
+      ]
     },
     {
       "id": "geo",
