@@ -115,6 +115,11 @@
       "couleur": "#ff6b8a",
       "chapitres": [
         {
+          "id": "scandales",
+          "titre": "Chapitre 1 : Scandales et ruptures",
+          "fichier": "scandales.json"
+        },
+        {
           "id": "theatre",
           "titre": "Tragédie classique et drame romantique",
           "fichier": "theatre.json"
