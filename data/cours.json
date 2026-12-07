@@ -115,12 +115,21 @@
       "couleur": "#ff6b8a",
       "chapitres": [
         {
-          "id": "style",
-          "titre": "Figures de style et argumentation",
-          "fichier": "style.json"
+          "id": "theatre",
+          "titre": "Tragédie classique et drame romantique",
+          "fichier": "theatre.json"
+        },
+        {
+          "id": "xix",
+          "titre": "Le XIXe siècle : romantisme, réalisme, naturalisme",
+          "fichier": "xix.json"
+        },
+        {
+          "id": "lecture",
+          "titre": "La lecture : Cervantès, Voltaire, Sempé",
+          "fichier": "lecture.json"
         }
-      ],
-      "exemple": true
+      ]
     },
     {
       "id": "en",

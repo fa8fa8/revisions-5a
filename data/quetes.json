@@ -38,6 +38,16 @@
         "hist/societe",
         "hist/ideologies"
       ]
+    },
+    {
+      "id": "fr-xix-2026-12-08",
+      "titre": "Contrôle de français : théâtre, XIXe siècle et lecture",
+      "date": "2026-12-08",
+      "chapitres": [
+        "fr/theatre",
+        "fr/xix",
+        "fr/lecture"
+      ]
     }
   ],
   "sessions": [
