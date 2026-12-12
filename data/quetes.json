@@ -56,6 +56,18 @@
       "chapitres": [
         "fr/scandales"
       ]
+    },
+    {
+      "id": "bio-vaccin-2026-12-14",
+      "titre": "Contrôle de bio : vaccination et sérothérapie",
+      "date": "2026-12-14",
+      "chapitres": [
+        "bio/adapt"
+      ],
+      "pages": [
+        13,
+        14
+      ]
     }
   ],
   "sessions": [
